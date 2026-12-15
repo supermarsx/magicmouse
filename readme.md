@@ -1,68 +1,46 @@
-# magicmouse
+# Apple Magic Mouse drivers for Windows
 
-This is a mirror repository for **Apple Magic Mouse** 1 (removable batteries) and 2 (embedded battery) **drivers**. Use your magic mouse on any bluetooth enabled Windows machine. Realiable alternative to magic utilities, fix scroll not working.
+An unofficial mirror of Apple Boot Camp mouse drivers for **64-bit Windows on Intel or AMD**. These packages can restore scrolling when Windows pairs the mouse but only basic pointing and clicking work. Compatibility outside Apple's supported Boot Camp configurations is not guaranteed.
 
-[![GitHub Stars](https://img.shields.io/github/stars/supermarsx/magicmouse?style=flat-square&label=Stars)](#)
-[![GitHub Forks](https://img.shields.io/github/forks/supermarsx/magicmouse?style=flat-square&label=Forks)](#)
-[![GitHub Watchers](https://img.shields.io/github/watchers/supermarsx/magicmouse?style=flat-square&label=Watchers)](#)
-[![GitHub repo size](https://img.shields.io/github/repo-size/supermarsx/magicmouse?style=flat-square&label=Repo%20Size)](#)
-[![GitHub Issues or Pull Requests](https://img.shields.io/github/issues/supermarsx/magicmouse?style=flat-square&label=Issues)](#)
+[![Browse versioned downloads](https://img.shields.io/badge/Versioned%20downloads-GitHub%20Releases-2563eb?style=for-the-badge)](https://github.com/supermarsx/magicmouse/releases)
 
+No versioned bundle has shipped yet. The mirror downloads below work now but are not counted as GitHub release downloads.
 
-[**[Download Magic Mouse 1 driver]**](https://github.com/supermarsx/magicmouse/blob/main/magicmouse1_AppleWirelessMouse64.exe?raw=true)
+| Which mouse do I have? | What to download |
+| --- | --- |
+| Magic Mouse 1 has a removable AA battery cover. | [MM1 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/main/magicmouse1_AppleWirelessMouse64.exe) |
+| The rechargeable model has a built-in battery and a charging port on the underside. | [MM2 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/main/magicmouse2_AppleWirelessMouse64.exe). Newer hardware revisions aren't verified. |
+| I want both installers and the documentation. | [Repository ZIP](https://codeload.github.com/supermarsx/magicmouse/zip/refs/heads/main) |
 
-[**[Download Magic Mouse 2 driver]**](https://github.com/supermarsx/magicmouse/blob/main/magicmouse2_AppleWirelessMouse64.exe?raw=true)
+## Quick start
 
-[[Download this repository]](https://codeload.github.com/supermarsx/magicmouse/zip/refs/heads/main)
+1. Download the installer for your mouse. If you got the ZIP, extract it first.
+2. Check the SHA-256 below and verify the Apple digital signature in the EXE's **Properties → Digital Signatures** tab. Don't run it if either check fails.
+3. Run **only** the installer for your model. Pair the mouse in Windows Bluetooth settings if it isn't already paired, then test scrolling. Restart Windows if prompted or if scrolling still doesn't work.
 
+For an Intel Mac running Windows with Boot Camp, prefer [Apple's supported download and installation instructions](https://support.apple.com/en-us/102465). This repository isn't affiliated with Apple and doesn't provide native Windows on ARM drivers.
 
-## Table of Contents
+## Verify the download
 
-- [Repository purpose](#repository-purpose)
-- [File information](#file-information)
-  - [File table](#file-table)
-  - [File hash table](#file-hash-table)
-- [Questions](#questions)
-  - [Are these files legit?](#are-these-files-legit)
-- [Support, warranty, guarantees](#support-warranty-guarantees)
+In PowerShell, from the download directory:
 
-## Repository purpose
+```powershell
+Get-FileHash .\magicmouse1_AppleWirelessMouse64.exe -Algorithm SHA256
+```
 
-These packages are not readily available to end users and sometimes you'll not be able to find anywhere without downloading bootcamp from MacOS. These packages fix issues such as not being able to scroll or not detecting the device properly. Usually changes are ready and functional right after install but you may need to restart in some circumstances.
+Replace the filename with the MM2 installer if that's the file you downloaded.
 
-## File information
+| Installer | SHA-256 |
+| --- | --- |
+| MM1 | `dfb4980f1ecbbd1ac9c90db435572480f040d185a84d7e96cb116b03e7f0c584` |
+| MM2 | `70a56dee6efac4032521a383ee85686fa71f2c2fdd637f05c87d74c48b6b6ebb` |
 
-### File table
+The checksum verifies that the file matches this mirror. It doesn't establish who signed it; check the signature separately.
 
-| Device        | Filename                                                     |
-| ------------- | ------------------------------------------------------------ |
-| Magic Mouse 1 | [magicmouse1_AppleWirelessMouse64.exe](https://github.com/supermarsx/magicmouse/blob/main/magicmouse1_AppleWirelessMouse64.exe?raw=true) |
-| Magic Mouse 2 | [magicmouse2_AppleWirelessMouse64.exe](https://github.com/supermarsx/magicmouse/blob/main/magicmouse2_AppleWirelessMouse64.exe?raw=true) |
+## Releases and support
 
-### File hash table
+[GitHub Releases](https://github.com/supermarsx/magicmouse/releases) is where versioned bundles appear if published. The repository ZIP above is a separate download from the main branch.
 
-| Filename                                                     | Hash                                                         | Signed         |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | -------------- |
-| [magicmouse1_AppleWirelessMouse64.exe](https://github.com/supermarsx/magicmouse/blob/main/magicmouse1_AppleWirelessMouse64.exe?raw=true) | DFB4980F1ECBBD1AC9C90DB435572480F040D185A84D7E96CB116B03E7F0C584 | Yes (by Apple) |
-| [magicmouse2_AppleWirelessMouse64.exe](https://github.com/supermarsx/magicmouse/blob/main/magicmouse2_AppleWirelessMouse64.exe?raw=true) | 70A56DEE6EFAC4032521A383EE85686FA71F2C2FDD637F05C87D74C48B6B6EBB | Yes (by Apple) |
+For reproducible packaging, maintainers can manually run **Package drivers** from Actions on `main`. The default mode checks and packages the repository files without uploading them. Publishing requires confirmed redistribution rights for these exact Apple files and valid Windows signature checks.
 
-## Questions
-
-### Are these files legit?
-
-They're **officially signed files from Apple** that you can check through the properties of each file.
-
-## Support, warranty, guarantees
-
-- **Support only through issues** if i feel like it **with limitations**:
-  - These may be **accepted**:
-    - Open-source and/or verifiable additions;
-    - Issues with related functionality;
-    - Important undocumented issues or caveats;
-    - Other very high importance issues.
-  - These will be **rejected**:
-    - Screw up issues and/or help;
-    - Custom developments;
-    - Special requests.
-- **No warranties**, explicit and/or implied;
-- **No guarantees**, explicit and/or implied.
+[Open an issue](https://github.com/supermarsx/magicmouse/issues) for a reproducible problem or an incorrect download. Include the mouse model, Windows version, and what happened. This volunteer mirror provides no warranty or guarantee of compatibility.

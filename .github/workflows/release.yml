@@ -1,0 +1,84 @@
+name: Package drivers
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for example v1.0.0); optional for validation only'
+        required: false
+        type: string
+      publish_authorized:
+        description: 'Publish only if you have verified redistribution rights for both Apple installers'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: magicmouse-package
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python scripts/package_drivers.py dist-verified
+      - name: Check signatures before authorizing a release
+        if: inputs.publish_authorized
+        shell: pwsh
+        env:
+          REF_NAME: ${{ github.ref }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if ($env:REF_NAME -ne 'refs/heads/main' -or
+              $env:RELEASE_TAG -cnotmatch '^v\d+\.\d+\.\d+$') {
+            throw 'Publishing requires main and a new vMAJOR.MINOR.PATCH tag.'
+          }
+          Get-ChildItem dist-verified/*.exe | ForEach-Object {
+            $signature = Get-AuthenticodeSignature -FilePath $_.FullName
+            if ($signature.Status -ne 'Valid' -or
+                $signature.SignerCertificate.Subject -notmatch '(^|,\s*)(CN|O)=Apple Inc\.?($|,)') {
+              throw "Authenticode did not verify an Apple signature on $($_.Name): $($signature.Status)"
+            }
+          }
+  publish:
+    needs: verify
+    if: inputs.publish_authorized && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python scripts/package_drivers.py dist-verified
+      - name: Add a separately downloadable repository snapshot
+        shell: pwsh
+        run: |
+          git archive --format=zip --prefix=magicmouse/ --output=dist-verified/magicmouse-repository.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Repository ZIP creation failed.' }
+          $hash = (Get-FileHash dist-verified/magicmouse-repository.zip).Hash.ToLowerInvariant()
+          [IO.File]::AppendAllText((Join-Path $PWD 'dist-verified/SHA256SUMS.txt'), "$hash  magicmouse-repository.zip`n")
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          git ls-remote --exit-code --tags origin "refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 2) { throw 'Tag already exists or could not be checked.' }
+          gh release create $env:RELEASE_TAG --target $env:RELEASE_SHA --draft `
+            --title "Magic Mouse Windows drivers $env:RELEASE_TAG" `
+            --notes 'Unmodified Apple Boot Camp installers for Magic Mouse 1 and 2, individually and in one ZIP. SHA-256 checksums are included.' `
+            dist-verified/magicmouse1_AppleWirelessMouse64.exe `
+            dist-verified/magicmouse2_AppleWirelessMouse64.exe `
+            dist-verified/magicmouse-windows-x64.zip dist-verified/magicmouse-repository.zip `
+            dist-verified/SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release creation failed.' }
+          gh release edit $env:RELEASE_TAG --draft=false
+          if ($LASTEXITCODE -ne 0) { throw 'Release remains a draft.' }
