@@ -4,6 +4,8 @@ An unofficial mirror of Apple Boot Camp mouse drivers for **64-bit Windows on In
 
 [![Browse versioned downloads](https://img.shields.io/badge/Versioned%20downloads-GitHub%20Releases-2563eb?style=for-the-badge)](https://github.com/supermarsx/magicmouse/releases)
 
+[![GitHub release downloads](https://img.shields.io/github/downloads/supermarsx/magicmouse/total?label=Release%20downloads&style=flat-square)](https://github.com/supermarsx/magicmouse/releases)
+
 No versioned bundle has shipped yet. The mirror downloads below work now but are not counted as GitHub release downloads.
 
 | Which mouse do I have? | What to download |
