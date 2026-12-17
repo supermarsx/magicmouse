@@ -2,6 +2,9 @@
 
 An unofficial mirror of Apple Boot Camp mouse drivers for **64-bit Windows on Intel or AMD**. These packages can restore scrolling when Windows pairs the mouse but only basic pointing and clicking work. Compatibility outside Apple's supported Boot Camp configurations is not guaranteed.
 
+[![Download Magic Mouse 1 EXE](https://img.shields.io/badge/download-MM1%20EXE-2563eb?style=for-the-badge)](https://raw.githubusercontent.com/supermarsx/magicmouse/e67726cf1245d5554a26c532f3e95bc81dd403d8/magicmouse1_AppleWirelessMouse64.exe)
+[![Download Magic Mouse 2 EXE](https://img.shields.io/badge/download-MM2%20EXE-2563eb?style=for-the-badge)](https://raw.githubusercontent.com/supermarsx/magicmouse/e67726cf1245d5554a26c532f3e95bc81dd403d8/magicmouse2_AppleWirelessMouse64.exe)
+
 [![Browse versioned downloads](https://img.shields.io/badge/Versioned%20downloads-GitHub%20Releases-2563eb?style=for-the-badge)](https://github.com/supermarsx/magicmouse/releases)
 
 [![GitHub release downloads](https://img.shields.io/github/downloads/supermarsx/magicmouse/total?label=Release%20downloads&style=flat-square)](https://github.com/supermarsx/magicmouse/releases)
@@ -10,8 +13,8 @@ No versioned bundle has shipped yet. The mirror downloads below work now but are
 
 | Which mouse do I have? | What to download |
 | --- | --- |
-| Magic Mouse 1 has a removable AA battery cover. | [MM1 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/main/magicmouse1_AppleWirelessMouse64.exe) |
-| The rechargeable model has a built-in battery and a charging port on the underside. | [MM2 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/main/magicmouse2_AppleWirelessMouse64.exe). Newer hardware revisions aren't verified. |
+| Magic Mouse 1 has a removable AA battery cover. | [MM1 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/e67726cf1245d5554a26c532f3e95bc81dd403d8/magicmouse1_AppleWirelessMouse64.exe) |
+| The rechargeable model has a built-in battery and a charging port on the underside. | [MM2 installer](https://raw.githubusercontent.com/supermarsx/magicmouse/e67726cf1245d5554a26c532f3e95bc81dd403d8/magicmouse2_AppleWirelessMouse64.exe). Newer hardware revisions aren't verified. |
 | I want both installers and the documentation. | [Repository ZIP](https://codeload.github.com/supermarsx/magicmouse/zip/refs/heads/main) |
 
 ## Quick start
